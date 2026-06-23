@@ -2,8 +2,7 @@ web -broswer http://www.ilovematlab.cn/forum-221-1.html
 try                                                       
     index=input('Enter subscript of element to display£º');
     disp(['a(',int2str(index),')=',num2str(a(index))])    
-catch                                                     
+catch ME                                                  
     disp(['Illegal subscript£º',int2str(index)])           
-    A=lasterr;                                            
-    disp(['Type of error£º',A])                            
+    disp(['Type of error£º',ME.message])                            
 end                                                       

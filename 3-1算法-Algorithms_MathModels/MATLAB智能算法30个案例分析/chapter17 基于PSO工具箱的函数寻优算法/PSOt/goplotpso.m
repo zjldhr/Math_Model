@@ -59,7 +59,8 @@
  view(2)
  try
    axis([gbest(1)-offx,gbest(1)+offx,gbest(D)-offy,gbest(D)+offy]);
- catch
+ catch ME
+   warning('PSO:plotAxis', 'Could not set axis from gbest: %s. Using VR bounds.', ME.message)
    axis([VR(1,1),VR(1,2),VR(D,1),VR(D,2)]);
  end
  

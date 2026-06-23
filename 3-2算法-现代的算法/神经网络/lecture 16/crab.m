@@ -1,4 +1,7 @@
 fid = fopen('private/crabdata.csv');
+if fid == -1
+    error('Cannot open file: private/crabdata.csv')
+end
 C = textscan(fid,'%f%f%f%f%f%f%s','delimiter',',');  % Import data
 fclose(fid);
 

@@ -1,25 +1,25 @@
 function [Interval,type]=Monotonicity(varargin)
-%MONOTONICITY   Çóº¯ÊýÔÚÖ¸¶¨ÇøÓòÉÏµÄµ¥µ÷Çø¼ä¼°µ¥µ÷ÐÔ
-% [INTERVAL,TYPE]=MONOTONICITY(FUN,DOMAIN)  Çóº¯ÊýFUNÔÚÇø¼äDOMAINÉÏµÄµ¥µ÷Çø¼ä
-% [INTERVAL,TYPE]=MONOTONICITY(FUN,DOMAIN,X0)  Çóº¯ÊýFUNÔÚÇø¼äDOMAINÉÏµÄµ¥µ÷
-%                      Çø¼ä£¬ÆäÖÐº¯ÊýFUNÒ»½×µ¼ÊýµÄÃ»ÓÐ¶¨ÒåµÄµã£¨¼«µã³ýÍâ£©ÒÑÖª
+%MONOTONICITY   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÏµÄµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä¼°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+% [INTERVAL,TYPE]=MONOTONICITY(FUN,DOMAIN)  ï¿½ï¿½ï¿½ï¿½FUNï¿½ï¿½ï¿½ï¿½ï¿½ï¿½DOMAINï¿½ÏµÄµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+% [INTERVAL,TYPE]=MONOTONICITY(FUN,DOMAIN,X0)  ï¿½ï¿½ï¿½ï¿½FUNï¿½ï¿½ï¿½ï¿½ï¿½ï¿½DOMAINï¿½ÏµÄµï¿½ï¿½ï¿½
+%                      ï¿½ï¿½ï¿½ä£¬ï¿½ï¿½ï¿½Ðºï¿½ï¿½ï¿½FUNÒ»ï¿½×µï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½Ð¶ï¿½ï¿½ï¿½Äµã£¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â£©ï¿½ï¿½Öª
 %
-% ÊäÈë²ÎÊý£º
-%     ---FUN£ºº¯Êý±í´ïÊ½
-%     ---DOMAIN£ºÖ¸¶¨µÄÇø¼ä
-%     ---X0£ºÒ»½×µ¼ÊýµÄÃ»ÓÐ¶¨ÒåµÄµã£¨¼«µã³ýÍâ£©
-% Êä³ö²ÎÊý£º
-%     ---INTERVAL£º·µ»ØµÄµ¥µ÷Çø¼ä
-%     ---TYPE£º¸÷µ¥µ÷Çø¼äÉÏº¯ÊýµÄµ¥µ÷ÐÔ
+% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---FUNï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
+%     ---DOMAINï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---X0ï¿½ï¿½Ò»ï¿½×µï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½Ð¶ï¿½ï¿½ï¿½Äµã£¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â£©
+% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---INTERVALï¿½ï¿½ï¿½ï¿½ï¿½ØµÄµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---TYPEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ïºï¿½ï¿½ï¿½ï¿½Äµï¿½ï¿½ï¿½ï¿½ï¿½
 %
 % See also solve, diff
 
-warning off all
+warnState=warning('off','all');
 [fun,domain]=deal(varargin{1:2});
 x=sym('x','real');
 s=symvar(fun);
 if length(s)>1
-    error('º¯Êýfun±ØÐëÖ»°üº¬Ò»¸ö·ûºÅ±äÁ¿.')
+    error('ï¿½ï¿½ï¿½ï¿½funï¿½ï¿½ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Å±ï¿½ï¿½ï¿½.')
 end
 if ~isequal(x,s)
     fun=subs(fun,s,x);
@@ -45,7 +45,7 @@ if ~isequal(domain(1),x(1))
     else
         f1=realfunvalue(df,(domain(1)+x(1))/2);
     end
-    type{1}=Judgment(f1,{'µ¥µ÷¼õÉÙ','µ¥µ÷Ôö¼Ó'});
+    type{1}=Judgment(f1,{'ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½'});
 else
     Interval{1}=[];
     type{1}=[];
@@ -53,7 +53,7 @@ end
 for k=2:N
     Interval{k}=[x(k-1),x(k)];
     f=realfunvalue(df,sum(x([k-1,k]))/2);
-    type{k}=Judgment(f,{'µ¥µ÷¼õÉÙ','µ¥µ÷Ôö¼Ó'});
+    type{k}=Judgment(f,{'ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½'});
 end
 if ~isequal(x(end),domain(2))
     Interval{end}=[x(end),domain(2)];
@@ -62,9 +62,10 @@ if ~isequal(x(end),domain(2))
     else
         f2=realfunvalue(df,(x(N)+domain(2))/2);
     end
-    type{N+1}=Judgment(f2,{'µ¥µ÷¼õÉÙ','µ¥µ÷Ôö¼Ó'});
+    type{N+1}=Judgment(f2,{'ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½'});
 else
     Interval{N+1}=[];
     type{N+1}=[];
 end
 web -broswer http://www.ilovematlab.cn/forum-221-1.html
+warning(warnState);

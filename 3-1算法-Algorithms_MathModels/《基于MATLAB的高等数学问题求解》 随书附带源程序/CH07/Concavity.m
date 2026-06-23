@@ -1,26 +1,26 @@
 function [Interval,type,Inflexion]=Concavity(varargin)
-%CONCAVITY   Çóº¯ÊýÔÚÖ¸¶¨ÇøÓòÉÏµÄ°¼Í¹Çø¼ä¼°¹Õµã
-% [INTERVAL,TYPE,INFLEXION]=CONCAVITY(FUN,DOMAIN)  Çóº¯ÊýFUNÔÚÇø¼äDOMAINÉÏµÄ
-%                                   °¼Í¹Çø¼äºÍ¹ÕµãÒÔ¼°¸÷°¼Í¹Çø¼äÉÏÇúÏßµÄ°¼Í¹ÐÔ
-% [INTERVAL,TYPE,INFLEXION]=CONCAVITY(FUN,DOMAIN,X0)  Çóº¯ÊýFUNÔÚÇø¼äDOMAINÉÏ
-%         µÄ°¼Í¹Çø¼äºÍ¹ÕµãÒÔ¼°¸÷°¼Í¹Çø¼äÉÏÇúÏßµÄ°¼Í¹ÐÔ£¬ÆäÖÐ¶þ½×µ¼ÊýÎÞ¶¨ÒåµãÒÑÖª
+%CONCAVITY   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÏµÄ°ï¿½Í¹ï¿½ï¿½ï¿½ä¼°ï¿½Õµï¿½
+% [INTERVAL,TYPE,INFLEXION]=CONCAVITY(FUN,DOMAIN)  ï¿½ï¿½ï¿½ï¿½FUNï¿½ï¿½ï¿½ï¿½ï¿½ï¿½DOMAINï¿½Ïµï¿½
+%                                   ï¿½ï¿½Í¹ï¿½ï¿½ï¿½ï¿½Í¹Õµï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½Í¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ßµÄ°ï¿½Í¹ï¿½ï¿½
+% [INTERVAL,TYPE,INFLEXION]=CONCAVITY(FUN,DOMAIN,X0)  ï¿½ï¿½ï¿½ï¿½FUNï¿½ï¿½ï¿½ï¿½ï¿½ï¿½DOMAINï¿½ï¿½
+%         ï¿½Ä°ï¿½Í¹ï¿½ï¿½ï¿½ï¿½Í¹Õµï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½Í¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ßµÄ°ï¿½Í¹ï¿½Ô£ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½×µï¿½ï¿½ï¿½ï¿½Þ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öª
 %
-% ÊäÈë²ÎÊý£º
-%     ---FUN£ºº¯Êý±í´ïÊ½
-%     ---DOMAIN£ºÖ¸¶¨Çø¼ä
-% Êä³ö²ÎÊý£º
-%     ---INTERVAL£º°¼Í¹Çø¼ä
-%     ---TYPE£º¸÷°¼Í¹Çø¼äÉÏÇúÏßµÄ°¼Í¹ÐÔ
-%     ---INFLEXION£º¹Õµã
+% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---FUNï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
+%     ---DOMAINï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---INTERVALï¿½ï¿½ï¿½ï¿½Í¹ï¿½ï¿½ï¿½ï¿½
+%     ---TYPEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ßµÄ°ï¿½Í¹ï¿½ï¿½
+%     ---INFLEXIONï¿½ï¿½ï¿½Õµï¿½
 %
 % See also solve, diff, Monotonicity
 
-warning off all
+warnState=warning('off','all');
 [fun,domain]=deal(varargin{1:2});
 x=sym('x','real');
 s=symvar(fun);
 if length(s)>1
-    error('º¯Êýfun±ØÐëÖ»°üº¬Ò»¸ö·ûºÅ±äÁ¿.')
+    error('ï¿½ï¿½ï¿½ï¿½funï¿½ï¿½ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Å±ï¿½ï¿½ï¿½.')
 end
 if ~isequal(x,s)
     fun=subs(fun,s,x);
@@ -47,7 +47,7 @@ if ~isequal(domain(1),x(1))
     else
         f1=realfunvalue(df,(domain(1)+x(1))/2);
     end
-    type{1}=Judgment(f1,{'Í¹»¡','°¼»¡'});
+    type{1}=Judgment(f1,{'Í¹ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½'});
 else
     Interval{1}=[];
     type{1}=[];
@@ -55,7 +55,7 @@ end
 for k=2:N
     Interval{k}=[x(k-1),x(k)];
     f=realfunvalue(df,sum(x([k-1,k]))/2);
-    type{k}=Judgment(f,{'Í¹»¡','°¼»¡'});
+    type{k}=Judgment(f,{'Í¹ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½'});
 end
 if ~isequal(x(end),domain(2))
     Interval{end}=[x(end),domain(2)];
@@ -64,15 +64,16 @@ if ~isequal(x(end),domain(2))
     else
         f2=realfunvalue(df,(x(N)+domain(2))/2);
     end
-    type{N+1}=Judgment(f2,{'Í¹»¡','°¼»¡'});
+    type{N+1}=Judgment(f2,{'Í¹ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½'});
 else
     Interval{N+1}=[];
     type{N+1}=[];
 end
 for k=2:N+1
-    if all(strcmp(type(k-1:k),{'°¼»¡','Í¹»¡'})) ||...
-            all(strcmp(type(k-1:k),{'Í¹»¡','°¼»¡'}))
+    if all(strcmp(type(k-1:k),{'ï¿½ï¿½ï¿½ï¿½','Í¹ï¿½ï¿½'})) ||...
+            all(strcmp(type(k-1:k),{'Í¹ï¿½ï¿½','ï¿½ï¿½ï¿½ï¿½'}))
         Inflexion=[Inflexion,x(k-1)];
     end
 end
 web -broswer http://www.ilovematlab.cn/forum-221-1.html
+warning(warnState);
