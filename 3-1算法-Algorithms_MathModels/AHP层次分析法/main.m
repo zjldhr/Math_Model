@@ -1,16 +1,19 @@
-%% ²ã´Î·ÖÎö·¨
+%% ï¿½ï¿½Î·ï¿½ï¿½ï¿½ï¿½ï¿½
 clc, clear
 
 fid = fopen('data.txt', 'r');
-n1 = 6;  %×¼Ôò²ãÖ¸±ê¸öÊý
-n2 = 3;  %·½°¸²ãÖ¸±ê¸öÊý
+if fid == -1
+    error('Cannot open file: data.txt')
+end
+n1 = 6;  %×¼ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½
+n2 = 3;  %ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½
 a = [];
-% ¶ÁÈ¡×¼Ôò²ãÅÐ¶Ï¾ØÕó
+% ï¿½ï¿½È¡×¼ï¿½ï¿½ï¿½ï¿½Ð¶Ï¾ï¿½ï¿½ï¿½
 for i = 1:n1
     tmp = str2num(fgetl(fid));
     a = [a;tmp];
 end
-% ¶ÁÈ¡·½°¸²ãÅÐ¶Ï¾ØÕó£ºÅÐ¶Ï¾ØÕó´æÈëb1~b6ÖÐ
+% ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶Ï¾ï¿½ï¿½ï¿½ï¿½Ð¶Ï¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½b1~b6ï¿½ï¿½
 for i = 1:n1
     str1 = char(['b', int2str(i), '=[];']);
     str2 = char(['b', int2str(i), '=[b', int2str(i), ';tmp];']);
@@ -21,17 +24,17 @@ for i = 1:n1
     end
 end
 
-% Çó×î´óÌØÕ÷Öµ¼°¶ÔÓ¦µÄ¹éÒ»»¯ÌØÕ÷ÏòÁ¿
+% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½Ó¦ï¿½Ä¹ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 [max(1),wA]=ahp(a);
 for i = 1:n1
     str = char(['[max(', int2str(i+1), '),wb', int2str(i), ']=ahp(', 'b', int2str(i), ')']);
     eval(str);
 end
 
-%¼ÆËãÆ½¾ùÒ»ÖÂÐÔÖ¸±ê
+%ï¿½ï¿½ï¿½ï¿½Æ½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
 RIT=CalculationRI();
 
-% Ð´ÈëÑ­»·
+% Ð´ï¿½ï¿½Ñ­ï¿½ï¿½
 [RIA,CIA]=sglsortexamine(max(1),a,RIT);
 [RIb1,CIb1]=sglsortexamine(max(2),b1,RIT);
 [RIb2,CIb2]=sglsortexamine(max(3),b2,RIT);
@@ -41,7 +44,7 @@ RIT=CalculationRI();
 [RIb6,CIb6]=sglsortexamine(max(7),b6,RIT);
 
 dw=zeros(3,6);
-% Ð´ÈëÑ­»·
+% Ð´ï¿½ï¿½Ñ­ï¿½ï¿½
 dw(1:3,1)=wb1;
 dw(1:3,2)=wb2;
 dw(1:3,3)=wb3;
@@ -52,9 +55,9 @@ dw(1:3,6)=wb6;
 CIC=[CIb1;CIb2;CIb3;CIb4;CIb5;CIb6];
 RIC=[RIb1;RIb2;RIb3;RIb4;RIb5;RIb6];
 tw=tolsortvec(wA,dw,CIC,RIC)';
-wA %Êä³ö×¼Ôò²ã¶ÔÄ¿±ê²ãÈ¨ÖØ
-dw %Êä³ö×¼Ôò²ã¶Ô·½°¸²ãÈ¨ÖØ
-tw  %Êä³ö×ÜÅÅÐòÈ¨Öµ
+wA %ï¿½ï¿½ï¿½×¼ï¿½ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½ï¿½È¨ï¿½ï¿½
+dw %ï¿½ï¿½ï¿½×¼ï¿½ï¿½ï¿½Ô·ï¿½ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½
+tw  %ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¨Öµ
 res=tw';
 [diffcult,num]=sort(res);
 [diffcult,num]

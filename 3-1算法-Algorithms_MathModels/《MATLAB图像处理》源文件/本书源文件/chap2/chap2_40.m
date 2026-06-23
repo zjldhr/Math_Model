@@ -1,10 +1,14 @@
-close all; clear all; clc;					%¹Ø±ÕËùÓĞÍ¼ĞÎ´°¿Ú£¬Çå³ı¹¤×÷¿Õ¼äËùÓĞ±äÁ¿£¬Çå¿ÕÃüÁîĞĞ
-try									%´ò¿ªÒ»¸öÎÄ¼şÃûÎªgirl.bmpµÄÎÄ¼ş£¬ÈôÎÄ¼ş²»´æÔÚ£¬Ôò´ò¿ª
-picture=imread('girl.bmp','bmp');		%Ò»¸öÎÄ¼şÃûÎªgirl.jpgµÄÎÄ¼ş
+close all; clear all; clc;					%ï¿½Ø±ï¿½ï¿½ï¿½ï¿½ï¿½Í¼ï¿½Î´ï¿½ï¿½Ú£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½ï¿½ï¿½ï¿½Ğ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+try									%ï¿½ï¿½Ò»ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½Îªgirl.bmpï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½ï¿½ï¿½ï¿½
+picture=imread('girl.bmp','bmp');		%Ò»ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½Îªgirl.jpgï¿½ï¿½ï¿½Ä¼ï¿½
 filename='girl.bmp';
-catch
-picture=imread('girl.jpg','jpg');
-filename='girl.jpg';
+catch ME
+    warning('Could not read girl.bmp: %s. Trying girl.jpg instead.', ME.message)
+    try
+        picture=imread('girl.jpg','jpg');
+        filename='girl.jpg';
+    catch ME2
+        error('Failed to read both girl.bmp and girl.jpg: %s', ME2.message)
+    end
 end
 filename;
-lasterror;

@@ -1,16 +1,16 @@
 function y=realfunvalue(fun,x)
-%REALFUNVALUE   ÔÚ¸´Êý·¶Î§ÄÚÇóº¯ÊýÔÚÄ³µã´¦µÄÊµº¯ÊýÖµ
-% Y=REALFUNVALUE(FUN,X)  ÔÚ¸´Êý·¶Î§ÄÚÇóº¯ÊýFUNÔÚX´¦µÄÊµº¯ÊýÖµ
+%REALFUNVALUE   ï¿½Ú¸ï¿½ï¿½ï¿½ï¿½ï¿½Î§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä³ï¿½ã´¦ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½Öµ
+% Y=REALFUNVALUE(FUN,X)  ï¿½Ú¸ï¿½ï¿½ï¿½ï¿½ï¿½Î§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FUNï¿½ï¿½Xï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½Öµ
 %
-% ÊäÈë²ÎÊý£º
-%     ---FUN£ºº¯ÊýµÄ·ûºÅ±í´ïÊ½
-%     ---X£ºÖ¸¶¨µÄ×Ô±äÁ¿Öµ
-% Êä³ö²ÎÊý£º
-%     ---Y£º·µ»ØµÄÊµº¯ÊýÖµ
+% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---FUNï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä·ï¿½ï¿½Å±ï¿½ï¿½ï¿½Ê½
+%     ---Xï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½Öµ
+% ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+%     ---Yï¿½ï¿½ï¿½ï¿½ï¿½Øµï¿½Êµï¿½ï¿½ï¿½ï¿½Öµ
 %
 % See also finverse, solve
 
-warning off all
+warnState=warning('off','all');
 F=subs(fun,x);
 if ~isreal(F)
     t=symvar(fun);
@@ -22,3 +22,4 @@ else
 end
 y=double(y);
 web -broswer http://www.ilovematlab.cn/forum-221-1.html
+warning(warnState);
