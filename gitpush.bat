@@ -16,7 +16,6 @@ if "%hour_ten%" == " " (
 echo %current_time% 
 )
 
-git add .
-git reset -- ./gitpush.bat
+git add -A -- . ":(exclude)gitpush.bat"
 git commit -m "update"
 git push

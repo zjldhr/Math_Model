@@ -290,3 +290,26 @@ TSWLatexianTemp*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+
+## Security: compiled binaries (untrusted, should not be in version control)
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+
+## OS metadata (may leak file system info)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+## Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
